@@ -44,6 +44,7 @@ class TrainConfig:
     clip_norm: float = 1.0
     eval_every: int = 100
     eval_batches: int = 8
+    eval_batch_size: int = 8
     save_every: int = 1000
     seed: int = 42
     device: str = "cpu"
@@ -70,7 +71,7 @@ def evaluate(model, data, config):
     model.eval()
     try:
         losses = [
-            batch_loss(model, data, config.batch_size, model.context_length, config.device)
+            batch_loss(model, data, config.eval_batch_size, model.context_length, config.device)
             for _ in range(config.eval_batches)
         ]
         return torch.stack(losses).mean().item()
@@ -80,7 +81,17 @@ def evaluate(model, data, config):
 
 
 def train(train_path, valid_path, run_dir, model_config, config, *, resume=False):
-    if min(config.steps, config.batch_size, config.eval_every, config.eval_batches, config.save_every) < 1:
+    if (
+        min(
+            config.steps,
+            config.batch_size,
+            config.eval_every,
+            config.eval_batches,
+            config.eval_batch_size,
+            config.save_every,
+        )
+        < 1
+    ):
         raise ValueError("steps, batch size, evaluation and checkpoint intervals must be positive")
     if not 0 <= config.warmup < config.steps or not 0 <= config.min_lr <= config.lr:
         raise ValueError("expected 0 <= warmup < steps and 0 <= min_lr <= lr")
