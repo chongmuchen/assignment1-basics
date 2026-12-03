@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="475" viewBox="0 0 1040 475">
+<title>Validation loss by gradient step and elapsed time</title>
+<style>text{font:16px system-ui,sans-serif;fill:#192635}.title{font-weight:650;font-size:24px}.tick{font-size:12px;fill:#495968}.grid{stroke:#e1e8eb}.axis{stroke:#687885;fill:none}.curve{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}</style>
+<rect width="100%" height="100%" fill="white"/>
+<text class="title" x="68" y="37">Validation loss</text>
+<line class="grid" x1="68" y1="356.00" x2="478" y2="356.00"/>
+<text class="tick" x="58" y="360.00" text-anchor="end">4.945</text>
+<line class="grid" x1="68" y1="283.00" x2="478" y2="283.00"/>
+<text class="tick" x="58" y="287.00" text-anchor="end">6.093</text>
+<line class="grid" x1="68" y1="210.00" x2="478" y2="210.00"/>
+<text class="tick" x="58" y="214.00" text-anchor="end">7.241</text>
+<line class="grid" x1="68" y1="137.00" x2="478" y2="137.00"/>
+<text class="tick" x="58" y="141.00" text-anchor="end">8.389</text>
+<line class="grid" x1="68" y1="64.00" x2="478" y2="64.00"/>
+<text class="tick" x="58" y="68.00" text-anchor="end">9.536</text>
+<path class="axis" d="M 68 64 V 356 H 478"/>
+<path class="axis" d="M 68.00 356 v 5"/>
+<text class="tick" x="68.00" y="379" text-anchor="middle">0</text>
+<path class="axis" d="M 170.50 356 v 5"/>
+<text class="tick" x="170.50" y="379" text-anchor="middle">15</text>
+<path class="axis" d="M 273.00 356 v 5"/>
+<text class="tick" x="273.00" y="379" text-anchor="middle">30</text>
+<path class="axis" d="M 375.50 356 v 5"/>
+<text class="tick" x="375.50" y="379" text-anchor="middle">45</text>
+<path class="axis" d="M 478.00 356 v 5"/>
+<text class="tick" x="478.00" y="379" text-anchor="middle">60</text>
+<text x="273.0" y="404" text-anchor="middle">Gradient steps</text>
+<polyline class="curve" stroke="#1757a5" points="74.83,84.14 136.33,269.23 204.67,297.49 273.00,311.97 341.33,322.70 409.67,331.22 478.00,335.58"/>
+<polyline class="curve" stroke="#ba4b17" points="74.83,84.18 136.33,269.12 204.67,298.34 273.00,311.89 341.33,322.06 409.67,331.48 478.00,335.86"/>
+<line class="grid" x1="568" y1="356.00" x2="978" y2="356.00"/>
+<text class="tick" x="558" y="360.00" text-anchor="end">4.945</text>
+<line class="grid" x1="568" y1="283.00" x2="978" y2="283.00"/>
+<text class="tick" x="558" y="287.00" text-anchor="end">6.093</text>
+<line class="grid" x1="568" y1="210.00" x2="978" y2="210.00"/>
+<text class="tick" x="558" y="214.00" text-anchor="end">7.241</text>
+<line class="grid" x1="568" y1="137.00" x2="978" y2="137.00"/>
+<text class="tick" x="558" y="141.00" text-anchor="end">8.389</text>
+<line class="grid" x1="568" y1="64.00" x2="978" y2="64.00"/>
+<text class="tick" x="558" y="68.00" text-anchor="end">9.536</text>
+<path class="axis" d="M 568 64 V 356 H 978"/>
+<path class="axis" d="M 568.00 356 v 5"/>
+<text class="tick" x="568.00" y="379" text-anchor="middle">0</text>
+<path class="axis" d="M 670.50 356 v 5"/>
+<text class="tick" x="670.50" y="379" text-anchor="middle">0.1433</text>
+<path class="axis" d="M 773.00 356 v 5"/>
+<text class="tick" x="773.00" y="379" text-anchor="middle">0.2865</text>
+<path class="axis" d="M 875.50 356 v 5"/>
+<text class="tick" x="875.50" y="379" text-anchor="middle">0.4298</text>
+<path class="axis" d="M 978.00 356 v 5"/>
+<text class="tick" x="978.00" y="379" text-anchor="middle">0.573</text>
+<text x="773.0" y="404" text-anchor="middle">Elapsed wall-clock time (s)</text>
+<polyline class="curve" stroke="#1757a5" points="660.49,84.14 721.19,269.23 772.39,297.49 822.47,311.97 876.13,322.70 926.92,331.22 978.00,335.58"/>
+<polyline class="curve" stroke="#ba4b17" points="631.52,84.18 685.64,269.12 738.00,298.34 789.23,311.89 840.66,322.06 892.64,331.48 941.98,335.86"/>
+<line class="curve" x1="68" y1="438" x2="92" y2="438" stroke="#1757a5"/>
+<text x="102" y="443"><title>pre-norm-rope-swiglu</title>pre-norm-rope-swiglu</text>
+<line class="curve" x1="568" y1="438" x2="592" y2="438" stroke="#ba4b17"/>
+<text x="602" y="443"><title>nope</title>nope</text>
+</svg>

@@ -16,7 +16,7 @@ from .data_loading import get_batch
 from .experiment_log import ExperimentLog
 from .gradient_clipping import clip_gradients
 from .lr_schedule import get_lr_cosine_schedule
-from .transformer import TransformerLM
+from .transformer import FeedForward, Normalization, TransformerLM
 
 
 @dataclass
@@ -28,6 +28,9 @@ class ModelConfig:
     num_heads: int = 16
     d_ff: int = 1344
     rope_theta: float = 10000.0
+    normalization: Normalization = "pre"
+    use_rope: bool = True
+    feed_forward: FeedForward = "swiglu"
 
 
 @dataclass
@@ -169,7 +172,11 @@ def main():
     parser.add_argument("run_dir", type=Path)
     for config_class in (ModelConfig, TrainConfig):
         for name, default in asdict(config_class()).items():
-            parser.add_argument("--" + name.replace("_", "-"), type=type(default), default=default)
+            option = "--" + name.replace("_", "-")
+            if isinstance(default, bool):
+                parser.add_argument(option, action=argparse.BooleanOptionalAction, default=default)
+            else:
+                parser.add_argument(option, type=type(default), default=default)
     parser.add_argument("--resume", action="store_true", help="continue from this run directory's checkpoint")
     args = parser.parse_args()
     model = ModelConfig(**{key: getattr(args, key) for key in asdict(ModelConfig())})

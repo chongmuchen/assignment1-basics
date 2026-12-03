@@ -1,16 +1,25 @@
+from typing import Literal
+
 import torch
 from torch import Tensor, nn
 
 from .embedding import Embedding
-from .feed_forward import SwiGLU
+from .feed_forward import SiLUFeedForward, SwiGLU
 from .linear import Linear
 from .multihead_attention import CausalMultiHeadSelfAttention
 from .rmsnorm import RMSNorm
 from .rope import RotaryPositionalEmbedding
 
+type Normalization = Literal["pre", "post", "none"]
+type FeedForward = Literal["swiglu", "silu"]
+
+
+def _identity(x: Tensor) -> Tensor:
+    return x
+
 
 class TransformerBlock(nn.Module):
-    """A pre-norm residual block with causal attention and a SwiGLU FFN."""
+    """A causal-attention residual block with configurable normalization and feed-forward layers."""
 
     def __init__(
         self,
@@ -18,17 +27,28 @@ class TransformerBlock(nn.Module):
         num_heads: int,
         d_ff: int | None = None,
         *,
-        rope: RotaryPositionalEmbedding,
+        rope: RotaryPositionalEmbedding | None,
+        normalization: Normalization = "pre",
+        feed_forward: FeedForward = "swiglu",
         device: torch.device | str | None = None,
         dtype: torch.dtype | None = None,
     ) -> None:
         super().__init__()
-        self.ln1 = RMSNorm(d_model, device=device, dtype=dtype)
+        if normalization not in ("pre", "post", "none"):
+            raise ValueError(f"Unknown normalization: {normalization}")
+        ffn_class = {"swiglu": SwiGLU, "silu": SiLUFeedForward}.get(feed_forward)
+        if ffn_class is None:
+            raise ValueError(f"Unknown feed-forward layer: {feed_forward}")
+        self.normalization = normalization
+        self.ln1 = _identity if normalization == "none" else RMSNorm(d_model, device=device, dtype=dtype)
         self.attn = CausalMultiHeadSelfAttention(d_model, num_heads, rope, device=device, dtype=dtype)
-        self.ln2 = RMSNorm(d_model, device=device, dtype=dtype)
-        self.ffn = SwiGLU(d_model, d_ff, device=device, dtype=dtype)
+        self.ln2 = _identity if normalization == "none" else RMSNorm(d_model, device=device, dtype=dtype)
+        self.ffn = ffn_class(d_model, d_ff, device=device, dtype=dtype)
 
     def forward(self, x: Tensor) -> Tensor:
+        if self.normalization == "post":
+            x = self.ln1(x + self.attn(x))
+            return self.ln2(x + self.ffn(x))
         x = x + self.attn(self.ln1(x))
         return x + self.ffn(self.ln2(x))
 
@@ -46,6 +66,9 @@ class TransformerLM(nn.Module):
         d_ff: int | None = None,
         rope_theta: float = 10000.0,
         *,
+        normalization: Normalization = "pre",
+        use_rope: bool = True,
+        feed_forward: FeedForward = "swiglu",
         device: torch.device | str | None = None,
         dtype: torch.dtype | None = None,
     ) -> None:
@@ -53,13 +76,20 @@ class TransformerLM(nn.Module):
         if num_heads <= 0 or d_model <= 0 or d_model % num_heads:
             raise ValueError("d_model must be a positive multiple of num_heads")
         self.context_length = context_length
-        rope = RotaryPositionalEmbedding(rope_theta, d_model // num_heads, context_length, device=device)
+        rope = (
+            RotaryPositionalEmbedding(rope_theta, d_model // num_heads, context_length, device=device)
+            if use_rope
+            else None
+        )
         self.token_embeddings = Embedding(vocab_size, d_model, device=device, dtype=dtype)
         self.layers = nn.ModuleList(
-            TransformerBlock(d_model, num_heads, d_ff, rope=rope, device=device, dtype=dtype)
+            TransformerBlock(
+                d_model, num_heads, d_ff, rope=rope, normalization=normalization,
+                feed_forward=feed_forward, device=device, dtype=dtype,
+            )
             for _ in range(num_layers)
         )
-        self.ln_final = RMSNorm(d_model, device=device, dtype=dtype)
+        self.ln_final = RMSNorm(d_model, device=device, dtype=dtype) if normalization == "pre" else _identity
         self.lm_head = Linear(d_model, vocab_size, device=device, dtype=dtype)
 
     def forward(self, token_ids: Tensor) -> Tensor:
