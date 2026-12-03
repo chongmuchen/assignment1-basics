@@ -3,7 +3,6 @@
 import argparse
 import json
 import math
-import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -14,6 +13,7 @@ from .adamw import AdamW
 from .checkpointing import load_checkpoint, save_checkpoint
 from .cross_entropy import cross_entropy
 from .data_loading import get_batch
+from .experiment_log import ExperimentLog
 from .gradient_clipping import clip_gradients
 from .lr_schedule import get_lr_cosine_schedule
 from .transformer import TransformerLM
@@ -113,7 +113,7 @@ def train(train_path, valid_path, run_dir, model_config, config, *, resume=False
         weight_decay=config.weight_decay,
     )
     completed = load_checkpoint(checkpoint, model, optimizer) if resume else 0
-    started = time.monotonic()
+    log = ExperimentLog(run_dir, resume_step=completed if resume else None)
     for step in range(completed, config.steps):
         # Sampling by step also reproduces batch order when resuming a checkpoint.
         np.random.seed((config.seed + step) % 2**32)
@@ -126,20 +126,21 @@ def train(train_path, valid_path, run_dir, model_config, config, *, resume=False
         clip_gradients(model.parameters(), config.clip_norm)
         optimizer.step()
         completed = step + 1
-        if completed == 1 or completed % config.eval_every == 0 or completed == config.steps:
+        save_now = completed % config.save_every == 0 or completed == config.steps
+        if completed == 1 or completed % config.eval_every == 0 or save_now:
             validation_loss = evaluate(model, valid_data, config)
-            row = {
-                "step": completed,
-                "seconds": time.monotonic() - started,
-                "lr": lr,
-                "train_loss": loss.item(),
-                "valid_loss": validation_loss,
-                "tokens": completed * config.batch_size * model.context_length,
-            }
-            if not all(math.isfinite(row[key]) for key in ("train_loss", "valid_loss")):
+            training_loss = loss.item()
+            if not all(map(math.isfinite, (training_loss, validation_loss))):
                 raise FloatingPointError(f"Nonfinite loss at step {completed}")
+            row = log.append(
+                step=completed,
+                lr=lr,
+                train_loss=training_loss,
+                valid_loss=validation_loss,
+                tokens=completed * config.batch_size * model.context_length,
+            )
             print(json.dumps(row), flush=True)
-        if completed % config.save_every == 0 or completed == config.steps:
+        if save_now:
             save_checkpoint(model, optimizer, completed, checkpoint)
     return checkpoint
 
