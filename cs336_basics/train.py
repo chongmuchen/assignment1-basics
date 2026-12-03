@@ -44,7 +44,7 @@ class TrainConfig:
     clip_norm: float = 1.0
     eval_every: int = 100
     eval_batches: int = 8
-    eval_batch_size: int = 8
+    eval_batch_size: int = 0  # Zero uses the training batch size.
     save_every: int = 1000
     seed: int = 42
     device: str = "cpu"
@@ -71,7 +71,7 @@ def evaluate(model, data, config):
     model.eval()
     try:
         losses = [
-            batch_loss(model, data, config.eval_batch_size, model.context_length, config.device)
+            batch_loss(model, data, config.eval_batch_size or config.batch_size, model.context_length, config.device)
             for _ in range(config.eval_batches)
         ]
         return torch.stack(losses).mean().item()
@@ -87,12 +87,13 @@ def train(train_path, valid_path, run_dir, model_config, config, *, resume=False
             config.batch_size,
             config.eval_every,
             config.eval_batches,
-            config.eval_batch_size,
             config.save_every,
         )
         < 1
     ):
         raise ValueError("steps, batch size, evaluation and checkpoint intervals must be positive")
+    if config.eval_batch_size < 0:
+        raise ValueError("evaluation batch size must be nonnegative")
     if not 0 <= config.warmup < config.steps or not 0 <= config.min_lr <= config.lr:
         raise ValueError("expected 0 <= warmup < steps and 0 <= min_lr <= lr")
     train_data = open_tokens(train_path, model_config.context_length)
@@ -107,8 +108,13 @@ def train(train_path, valid_path, run_dir, model_config, config, *, resume=False
         "train_data": str(Path(train_path).resolve()),
         "valid_data": str(Path(valid_path).resolve()),
     }
+    settings["training"]["eval_batch_size"] = config.eval_batch_size or config.batch_size
     if resume:
-        if json.loads(config_path.read_text()) != settings:
+        previous_settings = json.loads(config_path.read_text())
+        previous_settings["model"] = asdict(ModelConfig(**previous_settings["model"]))
+        previous = previous_settings["training"]
+        previous["eval_batch_size"] = previous.get("eval_batch_size") or previous["batch_size"]
+        if previous_settings != settings:
             raise ValueError("Resuming requires the original architecture, data and training settings")
     else:
         with config_path.open("x") as stream:
