@@ -21,8 +21,9 @@ def sample_token(logits, temperature, top_p):
         return torch.multinomial(probabilities, 1).item()
     probs, indices = probabilities.sort(descending=True)
     # Include the token whose probability first reaches or crosses top_p.
-    keep = probs.cumsum(dim=0) - probs < top_p
+    keep = torch.empty_like(probs, dtype=torch.bool)
     keep[0] = True
+    keep[1:] = probs.cumsum(dim=0)[:-1] < top_p
     selected = torch.multinomial(probs.masked_fill(~keep, 0), 1)
     return indices[selected].item()
 
