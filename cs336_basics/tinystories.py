@@ -13,11 +13,13 @@ from .train import ModelConfig, TrainConfig, train
 def experiment_config(profile, device):
     if profile == "short":
         model = ModelConfig(context_length=64, d_model=64, num_layers=2, num_heads=4, d_ff=192)
-        config = TrainConfig(steps=60, batch_size=8, warmup=5, eval_every=10, eval_batches=4, device=device)
+        config = TrainConfig(
+            steps=60, batch_size=8, warmup=5, eval_every=10, eval_batches=4, eval_batch_size=8, device=device
+        )
     else:
         model = ModelConfig()
         steps = 5000 if profile == "mac" else 40000
-        config = TrainConfig(steps=steps, eval_every=100, device=device)
+        config = TrainConfig(steps=steps, eval_every=100, eval_batch_size=8, device=device)
     return model, config
 
 
