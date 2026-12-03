@@ -39,7 +39,7 @@ def sweep(data_dir, output_dir, report_dir, profile, device):
     report_dir.mkdir(parents=True, exist_ok=True)
     trials = {}
     lr_runs = []
-    for lr in (0.001, 0.003, 0.01, 10.0):
+    for lr in (0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0, 10.0):
         name = f"lr-{lr:g}"
         config = replace(base, lr=lr, min_lr=lr / 10)
         try:
@@ -53,6 +53,7 @@ def sweep(data_dir, output_dir, report_dir, profile, device):
     )
     best_lr = float(best_name.removeprefix("lr-"))
     write_curves(lr_runs, report_dir / "learning-rate.svg")
+    write_curves([run for run in lr_runs if float(run.name[3:]) <= 0.1], report_dir / "lower-learning-rates.svg")
 
     # Hold training tokens, validation windows and relative warmup constant.
     windows = 512 if profile == "short" else base.steps * base.batch_size

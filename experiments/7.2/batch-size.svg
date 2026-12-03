@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="527" viewBox="0 0 1040 527">
+<title>Validation loss by gradient step and elapsed time</title>
+<style>text{font:16px system-ui,sans-serif;fill:#192635}.title{font-weight:650;font-size:24px}.tick{font-size:12px;fill:#495968}.grid{stroke:#e1e8eb}.axis{stroke:#687885;fill:none}.curve{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}</style>
+<rect width="100%" height="100%" fill="white"/>
+<text class="title" x="68" y="37">Validation loss</text>
+<line class="grid" x1="68" y1="356.00" x2="478" y2="356.00"/>
+<text class="tick" x="58" y="360.00" text-anchor="end">4.328</text>
+<line class="grid" x1="68" y1="283.00" x2="478" y2="283.00"/>
+<text class="tick" x="58" y="287.00" text-anchor="end">5.642</text>
+<line class="grid" x1="68" y1="210.00" x2="478" y2="210.00"/>
+<text class="tick" x="58" y="214.00" text-anchor="end">6.955</text>
+<line class="grid" x1="68" y1="137.00" x2="478" y2="137.00"/>
+<text class="tick" x="58" y="141.00" text-anchor="end">8.269</text>
+<line class="grid" x1="68" y1="64.00" x2="478" y2="64.00"/>
+<text class="tick" x="58" y="68.00" text-anchor="end">9.582</text>
+<path class="axis" d="M 68 64 V 356 H 478"/>
+<path class="axis" d="M 68.00 356 v 5"/>
+<text class="tick" x="68.00" y="379" text-anchor="middle">0</text>
+<path class="axis" d="M 170.50 356 v 5"/>
+<text class="tick" x="170.50" y="379" text-anchor="middle">128</text>
+<path class="axis" d="M 273.00 356 v 5"/>
+<text class="tick" x="273.00" y="379" text-anchor="middle">256</text>
+<path class="axis" d="M 375.50 356 v 5"/>
+<text class="tick" x="375.50" y="379" text-anchor="middle">384</text>
+<path class="axis" d="M 478.00 356 v 5"/>
+<text class="tick" x="478.00" y="379" text-anchor="middle">512</text>
+<text x="273.0" y="404" text-anchor="middle">Gradient steps</text>
+<polyline class="curve" stroke="#1757a5" points="68.80,84.14 136.07,272.46 204.13,302.33 272.20,320.43 340.27,327.94 408.33,332.92 476.40,335.81 478.00,335.86"/>
+<polyline class="curve" stroke="#ba4b17" points="68.80,84.14 76.01,245.91 84.02,270.53 92.02,283.82 100.03,292.84 108.04,301.44 116.05,305.89 119.25,307.23"/>
+<polyline class="curve" stroke="#147861" points="68.80,84.14 69.60,94.87 71.20,158.85 72.80,211.54 74.41,240.35 76.01,254.75 77.61,261.87 79.21,265.97 80.81,268.56"/>
+<polyline class="curve" stroke="#7f429a" points="68.80,94.87 69.60,124.58 70.40,159.91 71.20,185.87 72.00,202.37 72.80,212.77 73.61,218.92 74.41,222.47"/>
+<polyline class="curve" stroke="#a33156" points="68.80,94.51 69.60,122.46 70.40,145.24 71.20,155.47"/>
+<line class="grid" x1="568" y1="356.00" x2="978" y2="356.00"/>
+<text class="tick" x="558" y="360.00" text-anchor="end">4.328</text>
+<line class="grid" x1="568" y1="283.00" x2="978" y2="283.00"/>
+<text class="tick" x="558" y="287.00" text-anchor="end">5.642</text>
+<line class="grid" x1="568" y1="210.00" x2="978" y2="210.00"/>
+<text class="tick" x="558" y="214.00" text-anchor="end">6.955</text>
+<line class="grid" x1="568" y1="137.00" x2="978" y2="137.00"/>
+<text class="tick" x="558" y="141.00" text-anchor="end">8.269</text>
+<line class="grid" x1="568" y1="64.00" x2="978" y2="64.00"/>
+<text class="tick" x="558" y="68.00" text-anchor="end">9.582</text>
+<path class="axis" d="M 568 64 V 356 H 978"/>
+<path class="axis" d="M 568.00 356 v 5"/>
+<text class="tick" x="568.00" y="379" text-anchor="middle">0</text>
+<path class="axis" d="M 670.50 356 v 5"/>
+<text class="tick" x="670.50" y="379" text-anchor="middle">0.8977</text>
+<path class="axis" d="M 773.00 356 v 5"/>
+<text class="tick" x="773.00" y="379" text-anchor="middle">1.795</text>
+<path class="axis" d="M 875.50 356 v 5"/>
+<text class="tick" x="875.50" y="379" text-anchor="middle">2.693</text>
+<path class="axis" d="M 978.00 356 v 5"/>
+<text class="tick" x="978.00" y="379" text-anchor="middle">3.591</text>
+<text x="773.0" y="404" text-anchor="middle">Elapsed wall-clock time (s)</text>
+<polyline class="curve" stroke="#1757a5" points="576.81,84.14 639.46,272.46 708.86,302.33 773.48,320.43 843.64,327.94 913.87,332.92 975.26,335.81 978.00,335.86"/>
+<polyline class="curve" stroke="#ba4b17" points="570.40,84.14 583.15,245.91 593.75,270.53 602.62,283.82 611.32,292.84 620.03,301.44 629.08,305.89 634.05,307.23"/>
+<polyline class="curve" stroke="#147861" points="576.99,84.14 580.29,94.87 585.56,158.85 590.85,211.54 596.08,240.35 601.34,254.75 606.55,261.87 611.81,265.97 617.27,268.56"/>
+<polyline class="curve" stroke="#7f429a" points="578.93,94.87 583.99,124.58 591.40,159.91 597.15,185.87 602.35,202.37 607.56,212.77 612.78,218.92 617.95,222.47"/>
+<polyline class="curve" stroke="#a33156" points="583.51,94.51 594.74,122.46 605.36,145.24 616.00,155.47"/>
+<line class="curve" x1="68" y1="438" x2="92" y2="438" stroke="#1757a5"/>
+<text x="102" y="443"><title>batch-1</title>batch-1</text>
+<line class="curve" x1="568" y1="438" x2="592" y2="438" stroke="#ba4b17"/>
+<text x="602" y="443"><title>batch-8</title>batch-8</text>
+<line class="curve" x1="68" y1="464" x2="92" y2="464" stroke="#147861"/>
+<text x="102" y="469"><title>batch-32</title>batch-32</text>
+<line class="curve" x1="568" y1="464" x2="592" y2="464" stroke="#7f429a"/>
+<text x="602" y="469"><title>batch-64</title>batch-64</text>
+<line class="curve" x1="68" y1="490" x2="92" y2="490" stroke="#a33156"/>
+<text x="102" y="495"><title>batch-128</title>batch-128</text>
+</svg>
