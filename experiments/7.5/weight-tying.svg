@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="475" viewBox="0 0 1040 475">
+<title>Validation loss by gradient step and elapsed time</title>
+<style>text{font:16px system-ui,sans-serif;fill:#192635}.title{font-weight:650;font-size:24px}.tick{font-size:12px;fill:#495968}.grid{stroke:#e1e8eb}.axis{stroke:#687885;fill:none}.curve{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}</style>
+<rect width="100%" height="100%" fill="white"/>
+<text class="title" x="68" y="37">Validation loss</text>
+<line class="grid" x1="68" y1="356.00" x2="478" y2="356.00"/>
+<text class="tick" x="58" y="360.00" text-anchor="end">7.574</text>
+<line class="grid" x1="68" y1="283.00" x2="478" y2="283.00"/>
+<text class="tick" x="58" y="287.00" text-anchor="end">8.446</text>
+<line class="grid" x1="68" y1="210.00" x2="478" y2="210.00"/>
+<text class="tick" x="58" y="214.00" text-anchor="end">9.318</text>
+<line class="grid" x1="68" y1="137.00" x2="478" y2="137.00"/>
+<text class="tick" x="58" y="141.00" text-anchor="end">10.19</text>
+<line class="grid" x1="68" y1="64.00" x2="478" y2="64.00"/>
+<text class="tick" x="58" y="68.00" text-anchor="end">11.06</text>
+<path class="axis" d="M 68 64 V 356 H 478"/>
+<path class="axis" d="M 68.00 356 v 5"/>
+<text class="tick" x="68.00" y="379" text-anchor="middle">0</text>
+<path class="axis" d="M 170.50 356 v 5"/>
+<text class="tick" x="170.50" y="379" text-anchor="middle">15</text>
+<path class="axis" d="M 273.00 356 v 5"/>
+<text class="tick" x="273.00" y="379" text-anchor="middle">30</text>
+<path class="axis" d="M 375.50 356 v 5"/>
+<text class="tick" x="375.50" y="379" text-anchor="middle">45</text>
+<path class="axis" d="M 478.00 356 v 5"/>
+<text class="tick" x="478.00" y="379" text-anchor="middle">60</text>
+<text x="273.0" y="404" text-anchor="middle">Gradient steps</text>
+<polyline class="curve" stroke="#1757a5" points="74.83,121.50 136.33,292.62 204.67,306.04 273.00,316.66 341.33,321.51 409.67,329.55 478.00,334.13"/>
+<polyline class="curve" stroke="#ba4b17" points="74.83,84.14 136.33,282.19 204.67,303.46 273.00,323.02 341.33,328.97 409.67,332.72 478.00,335.86"/>
+<line class="grid" x1="568" y1="356.00" x2="978" y2="356.00"/>
+<text class="tick" x="558" y="360.00" text-anchor="end">7.574</text>
+<line class="grid" x1="568" y1="283.00" x2="978" y2="283.00"/>
+<text class="tick" x="558" y="287.00" text-anchor="end">8.446</text>
+<line class="grid" x1="568" y1="210.00" x2="978" y2="210.00"/>
+<text class="tick" x="558" y="214.00" text-anchor="end">9.318</text>
+<line class="grid" x1="568" y1="137.00" x2="978" y2="137.00"/>
+<text class="tick" x="558" y="141.00" text-anchor="end">10.19</text>
+<line class="grid" x1="568" y1="64.00" x2="978" y2="64.00"/>
+<text class="tick" x="558" y="68.00" text-anchor="end">11.06</text>
+<path class="axis" d="M 568 64 V 356 H 978"/>
+<path class="axis" d="M 568.00 356 v 5"/>
+<text class="tick" x="568.00" y="379" text-anchor="middle">0</text>
+<path class="axis" d="M 670.50 356 v 5"/>
+<text class="tick" x="670.50" y="379" text-anchor="middle">0.2801</text>
+<path class="axis" d="M 773.00 356 v 5"/>
+<text class="tick" x="773.00" y="379" text-anchor="middle">0.5602</text>
+<path class="axis" d="M 875.50 356 v 5"/>
+<text class="tick" x="875.50" y="379" text-anchor="middle">0.8402</text>
+<path class="axis" d="M 978.00 356 v 5"/>
+<text class="tick" x="978.00" y="379" text-anchor="middle">1.12</text>
+<text x="773.0" y="404" text-anchor="middle">Elapsed wall-clock time (s)</text>
+<polyline class="curve" stroke="#1757a5" points="614.35,121.50 668.30,292.62 723.45,306.04 778.74,316.66 837.47,321.51 894.65,329.55 978.00,334.13"/>
+<polyline class="curve" stroke="#ba4b17" points="579.87,84.14 646.30,282.19 721.43,303.46 781.80,323.02 838.05,328.97 893.81,332.72 948.85,335.86"/>
+<line class="curve" x1="68" y1="438" x2="92" y2="438" stroke="#1757a5"/>
+<text x="102" y="443"><title>untied</title>untied</text>
+<line class="curve" x1="568" y1="438" x2="592" y2="438" stroke="#ba4b17"/>
+<text x="602" y="443"><title>tied-calibrated</title>tied-calibrated</text>
+</svg>

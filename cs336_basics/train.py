@@ -31,6 +31,7 @@ class ModelConfig:
     normalization: Normalization = "pre"
     use_rope: bool = True
     feed_forward: FeedForward = "swiglu"
+    tie_embeddings: bool = False
 
 
 @dataclass

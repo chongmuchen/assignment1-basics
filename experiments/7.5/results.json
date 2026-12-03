@@ -1,0 +1,42 @@
+{
+  "corpus": "openwebtext",
+  "profile": "short",
+  "training": {
+    "steps": 60,
+    "batch_size": 8,
+    "lr": 0.01,
+    "min_lr": 0.001,
+    "warmup": 5,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "eps": 1e-08,
+    "weight_decay": 0.1,
+    "clip_norm": 1.0,
+    "eval_every": 10,
+    "eval_batches": 4,
+    "eval_batch_size": 8,
+    "save_every": 1000,
+    "seed": 42,
+    "device": "mps"
+  },
+  "trials": {
+    "untied": {
+      "parameters": 4202816,
+      "step": 60,
+      "seconds": 1.1203176248818636,
+      "lr": 0.0010073390323323897,
+      "train_loss": 7.948947906494141,
+      "valid_loss": 7.835305213928223,
+      "tokens": 30720
+    },
+    "tied-calibrated": {
+      "parameters": 2154816,
+      "step": 60,
+      "seconds": 1.0406690421514213,
+      "lr": 0.0010073390323323897,
+      "train_loss": 7.899377822875977,
+      "valid_loss": 7.814640045166016,
+      "tokens": 30720
+    }
+  }
+}

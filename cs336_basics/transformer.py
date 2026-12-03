@@ -69,6 +69,7 @@ class TransformerLM(nn.Module):
         normalization: Normalization = "pre",
         use_rope: bool = True,
         feed_forward: FeedForward = "swiglu",
+        tie_embeddings: bool = False,
         device: torch.device | str | None = None,
         dtype: torch.dtype | None = None,
     ) -> None:
@@ -90,7 +91,13 @@ class TransformerLM(nn.Module):
             for _ in range(num_layers)
         )
         self.ln_final = RMSNorm(d_model, device=device, dtype=dtype) if normalization == "pre" else _identity
-        self.lm_head = Linear(d_model, vocab_size, device=device, dtype=dtype)
+        if tie_embeddings:
+            # A unit-variance embedding row would give logits of scale sqrt(d_model).
+            with torch.no_grad():
+                self.token_embeddings.weight.mul_(d_model ** -0.5)
+            self.lm_head = None
+        else:
+            self.lm_head = Linear(d_model, vocab_size, device=device, dtype=dtype)
 
     def forward(self, token_ids: Tensor) -> Tensor:
         if not 1 <= token_ids.size(-1) <= self.context_length:
@@ -98,4 +105,7 @@ class TransformerLM(nn.Module):
         x = self.token_embeddings(token_ids)
         for layer in self.layers:
             x = layer(x)
-        return self.lm_head(self.ln_final(x))
+        x = self.ln_final(x)
+        if self.lm_head is None:
+            return x @ self.token_embeddings.weight.T
+        return self.lm_head(x)
