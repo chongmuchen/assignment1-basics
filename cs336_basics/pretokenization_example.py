@@ -1,6 +1,6 @@
 import os
 from typing import BinaryIO
-
+from time import perf_counter
 
 def find_chunk_boundaries(
     file: BinaryIO,
@@ -48,7 +48,7 @@ def find_chunk_boundaries(
     # Make sure all boundaries are unique, but might be fewer than desired_num_chunks
     return sorted(set(chunk_boundaries))
 
-
+started_at = perf_counter()
 ## Usage
 with open("../data/TinyStoriesV2-GPT4-train.txt", "rb") as f:
     num_processes = 10
@@ -60,3 +60,6 @@ with open("../data/TinyStoriesV2-GPT4-train.txt", "rb") as f:
         f.seek(start)
         chunk = f.read(end - start).decode("utf-8", errors="ignore")
         # Run pre-tokenization on your chunk and store the counts for each pre-token
+elapsed = perf_counter() - started_at
+print(f"总耗时 {elapsed:.3f} 秒")
+
