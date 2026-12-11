@@ -50,8 +50,8 @@ def find_chunk_boundaries(
 
 
 ## Usage
-with open(..., "rb") as f:
-    num_processes = 4
+with open("../data/TinyStoriesV2-GPT4-train.txt", "rb") as f:
+    num_processes = 10
     boundaries = find_chunk_boundaries(f, num_processes, b"<|endoftext|>")
 
     # The following is a serial implementation, but you can parallelize this
