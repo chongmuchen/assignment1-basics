@@ -61,8 +61,10 @@ def grad(f):
 
         # 反向传播。沿每条路径乘上局部导数，再累加到输入上。
         y.grad = 1.0  # dy/dy = 1
+        print("len(tape):", len(tape))
         for out, inputs in reversed(tape):
             for node, local_grad, op in inputs:
+                print("back", "op", op, "out.grad:", out.grad, "local_grad", local_grad)
                 node.grad += out.grad * local_grad
         return x.grad
 
@@ -85,14 +87,11 @@ def test_f(x):
     return x * x + x
 
 if __name__ == "__main__":
-    print("手写 grad 计算 x² + x 在 x=3 处的导数 =", grad(test_f)(3))
-
-    df = grad(f)
-    dg = grad(g)
-    print(f"分段写法    f(0) = {f(0)}，手写 grad(f)(0) = {df(0)}")
-    print(f"有理化写法  g(0) = {g(0)}，手写 grad(g)(0) = {dg(0)}")
+    # print("手写 grad 计算 x² + x 在 x=3 处的导数 =", grad(test_f)(3))
+    # print(f"有理化写法  g(0) = {g(0)}，手写 grad(g)(0) = {grad(g)(0)}")
 
     # 按导数定义，从零点两侧分别计算原函数的差商。
+    print(f"分段写法    f(0) = {f(0)}，手写 grad(f)(0) = {grad(f)(0)}")
     print("\n      h       (f(h)-f(0))/h    (f(-h)-f(0))/(-h)")
     for h in (0.1, 0.01, 0.001, 0.0001):
         right = (f(h) - f(0)) / h
