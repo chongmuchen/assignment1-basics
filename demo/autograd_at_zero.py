@@ -22,32 +22,32 @@ class Scalar:
 
     def __add__(self, other):
         b = self.wrap(other)
-        return Scalar(self.value + b.value, self.tape, (self, 1), (b, 1))
+        return Scalar(self.value + b.value, self.tape, (self, 1, "add_left"), (b, 1, "add_right"))
 
     __radd__ = __add__
 
     def __sub__(self, other):
         b = self.wrap(other)
-        return Scalar(self.value - b.value, self.tape, (self, 1), (b, -1))
+        return Scalar(self.value - b.value, self.tape, (self, 1, "sub_left"), (b, -1, "sub_right"))
 
     def __mul__(self, other):
         b = self.wrap(other)
         # z = a * b，所以 dz/da = b，dz/db = a。
-        return Scalar(self.value * b.value, self.tape, (self, b.value), (b, self.value))
+        return Scalar(self.value * b.value, self.tape, (self, b.value, "mul_left"), (b, self.value, "mul_right"))
 
     __rmul__ = __mul__
 
     def __truediv__(self, other):
         b = self.wrap(other)
         z = self.value / b.value
-        return Scalar(z, self.tape, (self, 1 / b.value), (b, -z / b.value))
+        return Scalar(z, self.tape, (self, 1 / b.value, "div_left"), (b, -z / b.value, "div_right"))
 
 
 def sqrt(x: Scalar|float|int) -> Scalar:
     if not isinstance(x, Scalar):
         return math.sqrt(x)
     z = math.sqrt(x.value)
-    return Scalar(z, x.tape, (x, 1 / (2 * z)))
+    return Scalar(math.sqrt(x.value), x.tape, (x, 0.5 / z, "sqrt"))
 
 
 def grad(f):
@@ -62,7 +62,7 @@ def grad(f):
         # 反向传播。沿每条路径乘上局部导数，再累加到输入上。
         y.grad = 1.0  # dy/dy = 1
         for out, inputs in reversed(tape):
-            for node, local_grad in inputs:
+            for node, local_grad, op in inputs:
                 node.grad += out.grad * local_grad
         return x.grad
 
