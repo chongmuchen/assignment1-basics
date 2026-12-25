@@ -1,6 +1,6 @@
 import torch
-from einops import rearrange, einsum, einx
-
+from einops import rearrange, einsum
+import einx
 
 def example2():
     images = torch.randn(64, 128, 128, 3) # (batch, height, width, channel)
